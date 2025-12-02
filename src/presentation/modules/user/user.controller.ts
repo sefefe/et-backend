@@ -4,7 +4,7 @@ import { ApiTags, ApiOperation, ApiResponse, ApiBearerAuth } from '@nestjs/swagg
 
 // Guards & Decorators
 import { PermissionsGuard } from '@presentation/guards/permissions.guard';
-import { CurrentUser } from '@common/decorators';
+import { CurrentUser } from '@common/all-decorators';
 
 // DTOs
 import { UpdateUserRequest, ChangePasswordRequest, IJwtPayload } from '@application/dtos';

@@ -7,7 +7,13 @@ import { UserModule } from '@presentation/modules/user/user.module';
 import { CqrsModule } from '@nestjs/cqrs';
 import { CoreModule } from '@core/core.module';
 import { LoggingInterceptor } from '@presentation/interceptors/logging.interceptor';
-import { APP_INTERCEPTOR } from '@nestjs/core';
+import { APP_FILTER, APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
+import { TransformInterceptor } from '@presentation/interceptors/transform.interceptor';
+import { AllExceptionsFilter } from '@presentation/filters/all-exceptions.filter';
+import { DomainExceptionsFilter } from '@presentation/filters/domain-exceptions.filter';
+import { JwtAuthGuard } from '@presentation/guards/jwt-auth.guard';
+import { AuthModule } from '@presentation/modules/auth/auth.module';
+import { ThrottlerModule } from '@infrastructure/throttler/throttler.module';
 
 
 @Module({
@@ -21,13 +27,37 @@ import { APP_INTERCEPTOR } from '@nestjs/core';
     PrismaModule,
     UserModule,
     CqrsModule,
-    CoreModule
+    CoreModule,
+    ThrottlerModule,
+    AuthModule
+   
     
   ],
-  providers: [ConfigService,
+  providers: [
+    // Global interceptors
     {
       provide: APP_INTERCEPTOR,
       useClass: LoggingInterceptor,
+    },
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: TransformInterceptor,
+    },
+
+    // Global filters
+    {
+      provide: APP_FILTER,
+      useClass: DomainExceptionsFilter,
+    },
+    {
+      provide: APP_FILTER,
+      useClass: AllExceptionsFilter,
+    },
+
+    // Global guards
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard,
     },
   ],
 })

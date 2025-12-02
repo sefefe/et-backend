@@ -13,7 +13,6 @@ export class LoggerService implements NestLoggerService {
 
   setContext(context: string): this {
     this.context = context;
-
     return this;
   }
 
@@ -87,7 +86,7 @@ export class LoggerService implements NestLoggerService {
   }
 
   private getLogLevels(environment: string): LogLevel[] {
-    if (environment === 'production') {
+     if (environment === 'production') {
       return ['error', 'warn', 'log'];
     }
 
